@@ -1,0 +1,42 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:pas_kelas_11/models/login_page_model.dart';
+import 'package:http/http.dart' as http;
+import 'package:pas_kelas_11/pages/main_menu_page.dart';
+
+class LoginPageController extends GetxController {
+  TextEditingController txt_username = TextEditingController();
+  TextEditingController txt_password = TextEditingController();
+  var isLoading = false.obs;
+  var loginModel = Rxn<LoginModel>();
+
+  void login() async {
+    if (txt_username.text.toString().isEmpty ||
+        txt_password.text.toString().isEmpty) {
+      Get.snackbar("Error", "Nama pengguna dan kata sandi harus terisi!");
+    } else {
+      try {
+        isLoading.value = true;
+        final url = Uri.parse("https://mediadwi.com/api/latihan/login");
+        final response = await http.post(
+          url,
+          body: {"username": txt_username.text, "password": txt_password.text},
+        );
+        isLoading.value = false;
+        if (response.statusCode == 200) {
+          loginModel.value = loginModelFromJson(response.body);
+          if (loginModel.value?.status == true) {
+            Get.snackbar("Berhasil", loginModel.value!.message.toString());
+            Get.off(MainMenuPage());
+          } else {
+            Get.snackbar("Gagal", loginModel.value!.message.toString());
+          }
+        } else {
+          Get.snackbar("Gagal", "Cek koneksi internet");
+        }
+      } catch (e) {
+        Get.snackbar("Gagal", e.toString());
+      }
+    }
+  }
+}
