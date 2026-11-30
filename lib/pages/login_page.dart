@@ -23,7 +23,7 @@ class LoginPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
-                controller: controller.txt_username,
+                controller: controller.inputTextUsername,
                 decoration: InputDecoration(
                   label: Text("Masukkan nama pengguna"),
                   border: OutlineInputBorder(),
@@ -33,7 +33,7 @@ class LoginPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextField(
-                controller: controller.txt_password,
+                controller: controller.inputTextPassword,
                 decoration: InputDecoration(
                   label: Text("Masukkan kata sandi"),
                   border: OutlineInputBorder(),

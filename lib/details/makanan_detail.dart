@@ -24,13 +24,6 @@ class MakananDetail extends StatelessWidget {
             Text(controller.harga, style: TextStyle(fontSize: 16)),
             SizedBox(height: 10),
             Text(controller.deskripsi, style: TextStyle(fontSize: 16)),
-            TextField(
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                hint: Text("Masukkan jumlah yang ingin dipesan"),
-                border: OutlineInputBorder(),
-              ),
-            ),
           ],
         ),
       ),

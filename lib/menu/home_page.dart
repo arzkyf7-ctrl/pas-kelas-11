@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
             padding: EdgeInsets.all(10),
             child: Text("Daftar Makanan dan Minuman"),
           ),
-          Container(
+          SizedBox(
             height: 200,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
@@ -27,15 +27,7 @@ class HomePage extends StatelessWidget {
                 final makanan = controller.listMakanan[index];
                 return InkWell(
                   onTap: () {
-                    Get.toNamed(
-                      Routes.makananDetail,
-                      arguments: {
-                        'nama': makanan.namaMakanan,
-                        'harga': makanan.hargaMakanan,
-                        'deskripsi': makanan.deskripsiMakanan,
-                        'gambar': makanan.gambarMakanan,
-                      },
-                    );
+                    Get.toNamed(Routes.transaksiPage, arguments: makanan);
                   },
                   child: Container(
                     width: 160,

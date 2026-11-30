@@ -6,10 +6,6 @@ class MakananDetailController extends GetxController {
   late String harga = "";
   late String deskripsi = "";
   late String gambar = "";
-  var subtotal = 0.0.obs;
-  var kenaPajak = 0.0.obs;
-  var totalBayar = 0.0.obs;
-
   TextEditingController txtJumlah = TextEditingController();
 
   @override
@@ -23,10 +19,5 @@ class MakananDetailController extends GetxController {
       gambar = arguments['gambar'] ?? '';
     }
     update();
-  }
-
-  void bayarMakanan(double harga, double jumlah, double ppn) {
-    subtotal.value = harga * jumlah;
-    kenaPajak.value = subtotal * 0.05;
   }
 }

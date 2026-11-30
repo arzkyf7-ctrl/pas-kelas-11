@@ -5,14 +5,14 @@ import 'package:http/http.dart' as http;
 import 'package:pas_kelas_11/pages/main_menu_page.dart';
 
 class LoginPageController extends GetxController {
-  TextEditingController txt_username = TextEditingController();
-  TextEditingController txt_password = TextEditingController();
+  TextEditingController inputTextUsername = TextEditingController();
+  TextEditingController inputTextPassword = TextEditingController();
   var isLoading = false.obs;
   var loginModel = Rxn<LoginModel>();
 
   void login() async {
-    if (txt_username.text.toString().isEmpty ||
-        txt_password.text.toString().isEmpty) {
+    if (inputTextUsername.text.toString().isEmpty ||
+        inputTextPassword.text.toString().isEmpty) {
       Get.snackbar("Error", "Nama pengguna dan kata sandi harus terisi!");
     } else {
       try {
@@ -20,7 +20,10 @@ class LoginPageController extends GetxController {
         final url = Uri.parse("https://mediadwi.com/api/latihan/login");
         final response = await http.post(
           url,
-          body: {"username": txt_username.text, "password": txt_password.text},
+          body: {
+            "username": inputTextUsername.text,
+            "password": inputTextPassword.text,
+          },
         );
         isLoading.value = false;
         if (response.statusCode == 200) {

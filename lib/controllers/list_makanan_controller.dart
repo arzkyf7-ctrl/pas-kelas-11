@@ -13,13 +13,13 @@ class ListMakananController extends GetxController {
       namaMakanan: "Ayam Bakar Madu",
       hargaMakanan: "30.000",
       deskripsiMakanan: "Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.",
-      //gambarMakanan:
+      gambarMakanan: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiM8Sb9dIMnapy4q0qIO-pNQQmnvg6dEizmvLHPeXOt7G7A1aqTAj0Vj4I&s=10",
     ),
     MakananModel(
       namaMakanan: "Sate Ayam Madura",
       hargaMakanan: "28.000",
       deskripsiMakanan: "10 tusuk sate ayam daging pilihan dengan siraman bumbu kacang kental.",
-      //gambarMakanan:
+      gambarMakanan: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Sate_Ponorogo.jpg",
     ),
     MakananModel(
       namaMakanan: "Mie Ayam Bakso",
@@ -32,7 +32,7 @@ class ListMakananController extends GetxController {
       hargaMakanan: "8.000",
       deskripsiMakanan:
           "Minuman teh melati segar dengan gula asli dan es batu kristal.",
-      //gambarMakanan:
+      gambarMakanan: "https://d1vbn70lmn1nqe.cloudfront.net/prod/wp-content/uploads/2021/06/15093247/Ketahui-Fakta-Es-Teh-Manis.jpg",
     ),
   ];
 }

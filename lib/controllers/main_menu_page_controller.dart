@@ -14,7 +14,7 @@ class MainMenuPageControllerX extends GetxController {
     MainMenuPageModel(title: 'Feat', icon: Icons.sports_football),
   ];
 
-  final List<Widget> pages = [HomePage(), FeatPage(), ProfilePage()];
+  final List<Widget> pages = [HomePage(), ProfilePage(), FeatPage()];
 
   void changePage(int index) {
     selectedIndex.value = index;
