@@ -12,8 +12,12 @@ class ProfilePage extends StatelessWidget {
         child: Column(
           children: [
             FlutterLogo(size: 100),
-            TextHeading(text: "Feby Rizky Firmansyah"),
-            BodyText(text: "11 PPLG 2"),
+            Card(
+              child: ListTile(
+                title: TextHeading(text: "Feby Rizky Firmansyah"),
+                subtitle: BodyText(text: "11 PPLG 2"),
+              ),
+            ),
           ],
         ),
       ),
