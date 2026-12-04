@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'PAS KELAS 11',
-      initialRoute: Routes.mainMenuPage,
+      initialRoute: Routes.login,
       getPages: Routes.pages,
     );
   }

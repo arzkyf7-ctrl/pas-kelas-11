@@ -43,6 +43,10 @@ class CheckoutPage extends StatelessWidget {
                       value: formatRupiah(cartController.subtotal.value),
                     ),
                     SummaryRow(
+                      label: 'Diskon 10%',
+                      value: '- ${formatRupiah(cartController.diskon.value)}',
+                    ),
+                    SummaryRow(
                       label: 'PPN 5%',
                       value: formatRupiah(cartController.pajak.value),
                     ),

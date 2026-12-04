@@ -10,8 +10,8 @@ import 'package:pas_kelas_11/widgets/summary_row.dart';
 class CartPage extends StatelessWidget {
   CartPage({super.key});
 
-  final makananController = Get.put(ListMakananController());
-  final cartController = Get.put(CartProviderController());
+  final makananController = Get.put(ListMakananController(), permanent: true);
+  final cartController = Get.put(CartProviderController(), permanent: true);
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +52,10 @@ class CartPage extends StatelessWidget {
                       SummaryRow(
                         label: 'Subtotal',
                         value: formatRupiah(cartController.subtotal.value),
+                      ),
+                      SummaryRow(
+                        label: 'Diskon 10%',
+                        value: '- ${formatRupiah(cartController.diskon.value)}',
                       ),
                       SummaryRow(
                         label: 'PPN 5%',
