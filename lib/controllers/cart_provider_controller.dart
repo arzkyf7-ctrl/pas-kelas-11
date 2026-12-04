@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_kelas_11/controllers/list_makanan_controller.dart';
 import 'package:pas_kelas_11/models/makanan_model.dart';
+class CartItem {
+  final MakananModel makanan;
+  final int qty;
+  final double harga;
 
+  CartItem(this.makanan, this.qty, this.harga);
+  double get subtotal => qty * harga;
+}
 class CartProviderController extends GetxController {
   static const double ppnRate = 0.05;
   final Map<String, TextEditingController> _qtyControllers = {};
@@ -22,19 +29,31 @@ class CartProviderController extends GetxController {
     final digits = harga.replaceAll(RegExp(r'[^0-9]'), '');
     return double.tryParse(digits) ?? 0;
   }
-
-  void hitung() {
+  List<CartItem> get itemDipesan {
     final makananController = Get.find<ListMakananController>();
-
+    final items = <CartItem>[];
+    for (final makanan in makananController.listMakanan){
+      final qty = int.tryParse(_qtyControllers[makanan.namaMakanan]?.text ?? '0')?? 0;
+      if(qty > 0){
+        items.add(CartItem(makanan, qty, _parseHarga(makanan.hargaMakanan)));
+      }
+    }
+    return items;
+  }
+  void hitung() {
     double sub = 0;
-    for (final makanan in makananController.listMakanan) {
-      final qty =
-          int.tryParse(_qtyControllers[makanan.namaMakanan]?.text ?? '0') ?? 0;
-      sub += qty * _parseHarga(makanan.hargaMakanan);
+    for (final item in itemDipesan) {
+      sub += item.subtotal;
     }
     subtotal.value = sub;
     pajak.value = sub * ppnRate;
     hargaAkhir.value = sub + pajak.value;
+  }
+  void reset(){
+    for(final c in _qtyControllers.values){
+      c.text='0';
+    }
+    hitung();
   }
 
   @override

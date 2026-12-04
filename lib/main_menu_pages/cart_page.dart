@@ -3,38 +3,15 @@ import 'package:get/get.dart';
 import 'package:number_inc_dec/number_inc_dec.dart';
 import 'package:pas_kelas_11/controllers/cart_provider_controller.dart';
 import 'package:pas_kelas_11/controllers/list_makanan_controller.dart';
+import 'package:pas_kelas_11/routes.dart';
+import 'package:pas_kelas_11/utils/format_rupiah.dart';
+import 'package:pas_kelas_11/widgets/summary_row.dart';
 
 class CartPage extends StatelessWidget {
   CartPage({super.key});
 
   final makananController = Get.put(ListMakananController());
   final cartController = Get.put(CartProviderController());
-
-  String rupiah(double value) {
-    final s = value.round().toString();
-    final formatted = s.replaceAllMapped(
-      RegExp(r'\B(?=(\d{3})+(?!\d))'),
-      (m) => '.',
-    );
-    return 'Rp $formatted';
-  }
-
-  Widget _row(String label, String value, {bool bold = false}) {
-    final style = TextStyle(
-      fontSize: bold ? 18 : 15,
-      fontWeight: bold ? FontWeight.bold : FontWeight.normal,
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(label, style: style),
-          Text(value, style: style),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,15 +49,32 @@ class CartPage extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
-                      _row('Subtotal', rupiah(cartController.subtotal.value)),
-                      _row('PPN 5%', rupiah(cartController.pajak.value)),
-                      _row(
-                        'Harga Akhir',
-                        rupiah(cartController.hargaAkhir.value),
-                        bold: true,
+                      SummaryRow(
+                        label: 'Subtotal',
+                        value: formatRupiah(cartController.subtotal.value),
+                      ),
+                      SummaryRow(
+                        label: 'PPN 5%',
+                        value: formatRupiah(cartController.pajak.value),
+                      ),
+                      SummaryRow(
+                        label: 'Harga Akhir',
+                        value: formatRupiah(cartController.hargaAkhir.value),
                       ),
                     ],
                   ),
+                ),
+              ),
+            ),
+            SizedBox(height: 8),
+            Obx(
+              () => SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: cartController.hargaAkhir.value > 0
+                      ? () => Get.toNamed(Routes.checkoutPage)
+                      : null,
+                  child: Text('Checkout'),
                 ),
               ),
             ),

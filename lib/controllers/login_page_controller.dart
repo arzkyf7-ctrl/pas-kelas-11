@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_kelas_11/models/login_page_model.dart';
 import 'package:http/http.dart' as http;
-import 'package:pas_kelas_11/pages/main_menu_page.dart';
 import 'package:pas_kelas_11/routes.dart';
 
 class LoginPageController extends GetxController {
