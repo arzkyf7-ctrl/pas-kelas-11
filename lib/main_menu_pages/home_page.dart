@@ -37,7 +37,6 @@ class HomePage extends StatelessWidget {
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.vertical(
