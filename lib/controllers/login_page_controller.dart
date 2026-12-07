@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_kelas_11/models/login_page_model.dart';
 import 'package:http/http.dart' as http;
-import 'package:pas_kelas_11/pages/main_menu_page.dart';
 import 'package:pas_kelas_11/routes.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginPageController extends GetxController {
   TextEditingController inputTextUsername = TextEditingController();
@@ -30,8 +30,12 @@ class LoginPageController extends GetxController {
         if (response.statusCode == 200) {
           loginModel.value = loginModelFromJson(response.body);
           if (loginModel.value?.status == true) {
+            String token = loginModel.value!.token.toString();
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString('token', token);
+
             Get.snackbar("Berhasil", loginModel.value!.message.toString());
-            Get.off(MainMenuPage());
+            Get.offNamed(Routes.mainMenuPage);
           } else {
             Get.snackbar("Gagal", loginModel.value!.message.toString());
           }

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:pas_kelas_11/routes.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -14,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'PAS KELAS 11',
-      initialRoute: Routes.login,
+      initialRoute: Routes.splash,
       getPages: Routes.pages,
     );
   }

@@ -7,9 +7,11 @@ import 'package:pas_kelas_11/main_menu_pages/profile_page.dart';
 import 'package:pas_kelas_11/pages/checkout_page.dart';
 import 'package:pas_kelas_11/pages/login_page.dart';
 import 'package:pas_kelas_11/pages/main_menu_page.dart';
+import 'package:pas_kelas_11/pages/splash_screen_page.dart';
 import 'package:pas_kelas_11/pages/transaksi_page.dart';
 
 class Routes {
+  static const String splash = '/splash';
   static const String login = '/login';
   static const String makananDetail = '/makananDetail';
   static const String homePage = '/homePage';
@@ -21,6 +23,7 @@ class Routes {
   static const String checkoutPage = '/checkoutPage';
 
   static final pages = [
+    GetPage(name: splash, page: () => SplashScreenPage()),
     GetPage(name: login, page: () => LoginPage()),
     GetPage(name: makananDetail, page: () => MakananDetail()),
     GetPage(name: homePage, page: () => HomePage()),
